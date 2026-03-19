@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Cairo', sans-serif;
+    --font-display: 'Tajawal', sans-serif;
+
+    /* Luxurious Parent Portal Colors */
+    --background: 40 20% 98%; /* Soft luxury off-white */
+    --foreground: 0 0% 10%;
+    
+    --primary: 350 83% 30%; /* Dark Ruby Red */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 150 40% 25%; /* Velvet Green */
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 45 93% 47%; /* Rich Gold */
+    --accent-foreground: 0 0% 10%;
+    
+    --muted: 40 10% 90%;
+    --muted-foreground: 0 0% 40%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    
+    --border: 40 15% 85%;
+    --ring: 350 83% 30%;
+    --radius: 1rem;
+    
+    /* Status Colors */
+    --status-pending: 45 93% 47%;
+    --status-confirmed: 150 40% 25%;
+    --status-cancelled: 350 83% 30%;
+  }
+
+  /* Admin portal overrides done via specific classes */
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  }
+  
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-2xl;
+  }
+
+  .admin-glass {
+    @apply bg-[#1c1f24]/80 backdrop-blur-xl border border-[#2a2f36] shadow-2xl;
+  }
+}
+
+/* Custom Scrollbar for elegant feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.5);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
